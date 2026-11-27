@@ -19,6 +19,9 @@ async function request(path, { method = 'GET', body } = {}) {
     response = await fetch(`/api${path}`, {
       method,
       headers: {
+        // Serverless hosts rewrite /api/* to the function, which loses the
+        // route. Sending it explicitly lets the API restore it.
+        'X-Api-Path': `/api${path}`,
         ...(body ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },

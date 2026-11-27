@@ -12,15 +12,17 @@ import Profile from './pages/Profile.jsx';
 import Admin from './pages/Admin.jsx';
 
 function Protected({ role }) {
-  const { user, loading } = useAuth();
-  if (loading) return <Spinner label="Restoring your session…" />;
+  const { user, loading, refresh } = useAuth();
+  if (loading) return <Spinner label="Opening your dashboard…" />;
   if (!user) return (
     <div className="narrow-page card">
       <h1 className="page-title">Cannot open the site</h1>
       <p className="muted">
-        The server could not start your session. Make sure the API is running and the database has been seeded
-        (<code>npm run seed</code>).
+        The server did not respond while starting your session. Check that the API is running, then try again.
       </p>
+      <button type="button" className="btn btn-primary" onClick={refresh}>
+        Try again
+      </button>
     </div>
   );
   if (role && user.role !== role) return <Navigate to={user.role === 'admin' ? '/admin' : '/'} replace />;

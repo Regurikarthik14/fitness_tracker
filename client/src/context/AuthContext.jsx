@@ -3,23 +3,30 @@ import { api, clearToken, getToken, setToken } from '../lib/api.js';
 
 const AuthContext = createContext(null);
 
-// The client has no sign-in screen, so it opens with the seeded demo participant.
-const DEMO_ACCOUNT = { email: 'ava@fct.local', password: 'Demo@1234', role: 'user' };
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    try {
-      if (!getToken()) {
-        const data = await api.post('/auth/login', DEMO_ACCOUNT);
-        setToken(data.token);
-        setUser(data.user);
-        return;
-      }
-      const data = await api.get('/auth/me');
+    setLoading(true);
+    // The client has no sign-in screen: open a demo session, seeding the
+    // database on the server if this is a fresh install.
+    const startDemoSession = async () => {
+      const data = await api.post('/auth/demo', {});
+      setToken(data.token);
       setUser(data.user);
+    };
+    try {
+      if (getToken()) {
+        try {
+          const data = await api.get('/auth/me');
+          setUser(data.user);
+          return;
+        } catch {
+          clearToken();
+        }
+      }
+      await startDemoSession();
     } catch {
       clearToken();
       setUser(null);

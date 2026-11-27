@@ -15,6 +15,10 @@ authRouter.post('/login', async (req, res) => {
   res.json(await authService.login(req.body));
 });
 
+authRouter.post('/demo', async (_req, res) => {
+  res.json(await authService.demoSession());
+});
+
 authRouter.post('/logout', (_req, res) => {
   res.json({ message: 'You have been signed out.' });
 });

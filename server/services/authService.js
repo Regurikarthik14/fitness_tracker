@@ -8,6 +8,7 @@ import { hashPassword, verifyPassword, signToken, sha256, randomToken } from '..
 import * as v from '../utils/validation.js';
 import { conflict, forbidden, notFound, unauthorized, badRequest } from '../utils/errors.js';
 import { notify } from './notificationService.js';
+import { DEMO_PARTICIPANT, ensureDemoData } from './demoSeedService.js';
 
 export async function register(payload = {}) {
   const name = v.requiredString(payload.name, 'Name', { min: 2, max: 80 });
@@ -60,6 +61,26 @@ export async function login(payload = {}) {
   }
   if (user.account_status !== 'Active') {
     throw forbidden('Your account has been deactivated. Please contact an administrator.');
+  }
+  return {
+    token: signToken({ id: user.user_id, role: 'user', email: user.email, name: user.name }),
+    user: userRepo.toPublicUser(user),
+  };
+}
+
+/**
+ * The client has no sign-in screen, so it opens with the demo participant.
+ * A fresh database is seeded on first use, which keeps deployments usable
+ * without running the seed script by hand.
+ */
+export async function demoSession() {
+  let user = userRepo.findByEmail(DEMO_PARTICIPANT.email);
+  if (!user) {
+    const users = await ensureDemoData();
+    user = users[DEMO_PARTICIPANT.email];
+  }
+  if (user.account_status !== 'Active') {
+    throw forbidden('The demo account has been deactivated.');
   }
   return {
     token: signToken({ id: user.user_id, role: 'user', email: user.email, name: user.name }),

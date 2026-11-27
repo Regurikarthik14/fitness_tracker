@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../lib/api.js';
 import { initials, timeAgo } from '../lib/format.js';
@@ -17,9 +17,8 @@ const USER_NAV = [
 const ADMIN_NAV = [{ to: '/admin', label: 'Admin Portal', end: true }];
 
 export default function Layout() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const { notify } = useToast();
-  const navigate = useNavigate();
   const location = useLocation();
   const [notifications, setNotifications] = useState([]);
   const [unread, setUnread] = useState(0);
@@ -63,17 +62,11 @@ export default function Layout() {
     }
   };
 
-  const handleLogout = async () => {
-    await logout();
-    notify('You have been signed out.', 'info');
-    navigate('/forgot-password');
-  };
-
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to={user ? (isAdmin ? '/admin' : '/') : '/forgot-password'} className="brand">
+          <Link to={isAdmin ? '/admin' : '/'} className="brand">
             <span className="brand-mark" aria-hidden="true">
               FCT
             </span>
@@ -147,12 +140,6 @@ export default function Layout() {
                   <small>{isAdmin ? 'Administrator' : 'Participant'}</small>
                 </span>
               </div>
-            )}
-
-            {user && (
-              <button type="button" className="btn btn-ghost btn-sm" onClick={handleLogout}>
-                Sign out
-              </button>
             )}
           </div>
         </div>

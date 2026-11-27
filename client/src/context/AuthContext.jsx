@@ -6,9 +6,11 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const refresh = useCallback(async () => {
     setLoading(true);
+    setError(null);
     // The client has no sign-in screen: open a demo session, seeding the
     // database on the server if this is a fresh install.
     const startDemoSession = async () => {
@@ -27,9 +29,10 @@ export function AuthProvider({ children }) {
         }
       }
       await startDemoSession();
-    } catch {
+    } catch (err) {
       clearToken();
       setUser(null);
+      setError(err?.message || 'The server did not respond.');
     } finally {
       setLoading(false);
     }
@@ -64,8 +67,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, login, register, logout, refresh, setUser }),
-    [user, loading, login, register, logout, refresh]
+    () => ({ user, loading, error, login, register, logout, refresh, setUser }),
+    [user, loading, error, login, register, logout, refresh]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

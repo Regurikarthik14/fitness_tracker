@@ -12,7 +12,7 @@ import Profile from './pages/Profile.jsx';
 import Admin from './pages/Admin.jsx';
 
 function Protected({ role }) {
-  const { user, loading, refresh } = useAuth();
+  const { user, loading, error, refresh } = useAuth();
   if (loading) return <Spinner label="Opening your dashboard…" />;
   if (!user) return (
     <div className="narrow-page card">
@@ -20,6 +20,7 @@ function Protected({ role }) {
       <p className="muted">
         The server did not respond while starting your session. Check that the API is running, then try again.
       </p>
+      {error && <p className="alert alert-error">Server said: {error}</p>}
       <button type="button" className="btn btn-primary" onClick={refresh}>
         Try again
       </button>

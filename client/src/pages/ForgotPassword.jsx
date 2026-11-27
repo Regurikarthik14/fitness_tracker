@@ -61,8 +61,8 @@ export default function ForgotPassword() {
       )}
 
       <p className="muted">
-        <Link to="/login" className="link-btn">
-          ← Back to sign in
+        <Link to="/register" className="link-btn">
+          ← Create an account
         </Link>
       </p>
     </div>

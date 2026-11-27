@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -107,12 +107,6 @@ export default function Register() {
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
             {busy ? 'Creating account…' : 'Create account'}
           </button>
-          <p className="muted center">
-            Already registered?{' '}
-            <Link to="/login" className="link-btn">
-              Sign in
-            </Link>
-          </p>
         </form>
       </section>
     </div>

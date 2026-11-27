@@ -2,7 +2,6 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import Layout from './components/Layout.jsx';
 import { Spinner } from './components/ui.jsx';
-import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import ForgotPassword from './pages/ForgotPassword.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
@@ -18,7 +17,7 @@ import Admin from './pages/Admin.jsx';
 function Protected({ role }) {
   const { user, loading } = useAuth();
   if (loading) return <Spinner label="Restoring your session…" />;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/register" replace />;
   if (role && user.role !== role) return <Navigate to={user.role === 'admin' ? '/admin' : '/'} replace />;
   return <Layout />;
 }
@@ -48,14 +47,6 @@ export default function App() {
       </Route>
 
       <Route element={<Layout />}>
-        <Route
-          path="/login"
-          element={
-            <GuestOnly>
-              <Login />
-            </GuestOnly>
-          }
-        />
         <Route
           path="/register"
           element={

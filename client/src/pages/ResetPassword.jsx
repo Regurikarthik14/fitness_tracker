@@ -23,8 +23,8 @@ export default function ResetPassword() {
     setBusy(true);
     try {
       await api.post('/auth/reset-password', { token, newPassword: password });
-      notify('Password reset. You can sign in now.');
-      navigate('/login');
+      notify('Password reset. You can now create an account or continue.');
+      navigate('/register');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -72,8 +72,8 @@ export default function ResetPassword() {
       </form>
 
       <p className="muted">
-        <Link to="/login" className="link-btn">
-          ← Back to sign in
+        <Link to="/register" className="link-btn">
+          ← Create an account
         </Link>
       </p>
     </div>

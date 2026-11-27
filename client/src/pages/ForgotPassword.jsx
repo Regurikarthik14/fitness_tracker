@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 
 export default function ForgotPassword() {
@@ -59,12 +58,6 @@ export default function ForgotPassword() {
           )}
         </div>
       )}
-
-      <p className="muted">
-        <Link to="/register" className="link-btn">
-          ← Create an account
-        </Link>
-      </p>
     </div>
   );
 }

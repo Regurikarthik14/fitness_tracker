@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -23,8 +23,8 @@ export default function ResetPassword() {
     setBusy(true);
     try {
       await api.post('/auth/reset-password', { token, newPassword: password });
-      notify('Password reset. You can now create an account or continue.');
-      navigate('/register');
+      notify('Password reset. You can sign in again shortly.');
+      navigate('/forgot-password');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -70,12 +70,6 @@ export default function ResetPassword() {
           {busy ? 'Resetting…' : 'Reset password'}
         </button>
       </form>
-
-      <p className="muted">
-        <Link to="/register" className="link-btn">
-          ← Create an account
-        </Link>
-      </p>
     </div>
   );
 }

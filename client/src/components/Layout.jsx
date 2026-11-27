@@ -66,14 +66,14 @@ export default function Layout() {
   const handleLogout = async () => {
     await logout();
     notify('You have been signed out.', 'info');
-    navigate('/register');
+    navigate('/forgot-password');
   };
 
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to={user ? (isAdmin ? '/admin' : '/') : '/register'} className="brand">
+          <Link to={user ? (isAdmin ? '/admin' : '/') : '/forgot-password'} className="brand">
             <span className="brand-mark" aria-hidden="true">
               FCT
             </span>
@@ -149,16 +149,10 @@ export default function Layout() {
               </div>
             )}
 
-            {user ? (
+            {user && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={handleLogout}>
                 Sign out
               </button>
-            ) : (
-              <div className="auth-links">
-                <Link className="btn btn-primary btn-sm" to="/register">
-                  Create account
-                </Link>
-              </div>
             )}
           </div>
         </div>
